@@ -1,0 +1,34 @@
+name: Probe wp branch creation
+
+on:
+    push:
+        branches:
+            - 'wp/[0-9]+.[0-9]'
+    create:
+
+permissions: {}
+
+jobs:
+    report:
+        name: Report event (${{ github.event_name }})
+        runs-on: ubuntu-slim
+        steps:
+            - name: Dump context
+              env:
+                  EVENT_NAME: ${{ github.event_name }}
+                  REF: ${{ github.ref }}
+                  REF_TYPE: ${{ github.ref_type }}
+                  SHA: ${{ github.sha }}
+                  WORKFLOW_REF: ${{ github.workflow_ref }}
+                  WORKFLOW_SHA: ${{ github.workflow_sha }}
+                  CREATED: ${{ github.event.created }}
+                  BEFORE: ${{ github.event.before }}
+                  ACTOR: ${{ github.actor }}
+              run: env | grep -E '^(EVENT_NAME|REF|REF_TYPE|SHA|WORKFLOW_REF|WORKFLOW_SHA|CREATED|BEFORE|ACTOR)='
+
+    only-on-creation:
+        name: Gated on created == true
+        if: ${{ github.event_name == 'push' && github.event.created }}
+        runs-on: ubuntu-slim
+        steps:
+            - run: echo "This job only runs when the push created the branch."
