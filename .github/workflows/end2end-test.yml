@@ -224,6 +224,11 @@ jobs:
               run: |
                   npm run wp-env-test start
 
+            - name: Docker container PHP version
+              run: |
+                  npm run wp-env-test -- run wordpress php -- --version
+                  npm run wp-env-test -- run cli php -- --version
+
             - name: Run the tests
               env:
                   PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: 1
