@@ -78,7 +78,7 @@ jobs:
                   permission-workflows: write
 
     bump-version:
-        name: Bump version
+        name: Bump version${{ github.event.inputs.version && format( ' ({0} release)', github.event.inputs.version == 'rc' && 'RC' || github.event.inputs.version ) || '' }}
         runs-on: 'ubuntu-24.04'
         environment: 'GitHub Releases'
         needs: [compute-stable-branches, preflight-release-token]

@@ -73,7 +73,7 @@ jobs:
 
     prepare:
         timeout-minutes: 5
-        name: Resolve branches to compare
+        name: Resolve branches to compare${{ github.event.inputs.branches && format( ' ({0} on WP {1})', github.event.inputs.branches, github.event.inputs.wpversion || 'latest' ) || '' }}
         runs-on: ${{ vars.RUNNERS_NAME || 'ubuntu-24.04' }}
         needs: [detect-relevant-changes]
         permissions:
